@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-eclipse-700;
+  }
+}
+
+@layer components {
+  .grid-bg {
+    background-size: 30px 30px;
+    background-image:
+      linear-gradient(to right, rgba(134, 134, 172, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(134, 134, 172, 0.1) 1px, transparent 1px);
+    opacity: 0.3;
+  }
+
+  /* Add a larger grid overlay for more depth */
+  .grid-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: 150px 150px;
+    background-image:
+      linear-gradient(to right, rgba(134, 134, 172, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(134, 134, 172, 0.05) 1px, transparent 1px);
+    pointer-events: none;
+  }
+
+  /* Custom animations */
+  .animate-fadeInUp {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-reverse {
+    animation: float-reverse 7s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float 10s ease-in-out infinite;
+  }
+
+  .animate-float-fast {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin 15s linear infinite;
+  }
+
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+
+  @keyframes float-reverse {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(10px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 10px rgba(134, 134, 172, 0.5), 0 0 20px rgba(134, 134, 172, 0.3);
+    }
+    to {
+      box-shadow: 0 0 20px rgba(134, 134, 172, 0.7), 0 0 30px rgba(134, 134, 172, 0.5);
+    }
+  }
+
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .delay-600 {
+    animation-delay: 600ms;
+  }
+
+  .delay-900 {
+    animation-delay: 900ms;
+  }
+}
